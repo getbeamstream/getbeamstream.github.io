@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beamstream — the free, open source launcher for macOS</title>
-<meta name="description" content="One search field for your whole Mac: apps, files, clipboard history, snippets, window layouts, calculator, conversions, emoji and script extensions. Free, open source, native.">
+<meta name="description" content="One search field for your whole Mac: apps, files, clipboard history, snippets, window layouts, calculator, conversions, emoji, AI with Ollama, Claude or OpenAI, and script extensions. Free, open source, native.">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getbeamstream.github.io/">
 <meta property="og:title" content="Beamstream — the free, open source launcher for macOS">
-<meta property="og:description" content="Apps, files, clipboard history, snippets, windows, calculator, conversions and emoji, one keystroke away. Native, private, extensible.">
+<meta property="og:description" content="Apps, files, clipboard history, snippets, windows, calculator, conversions, emoji and AI (local with Ollama, or Claude and OpenAI), one keystroke away. Native, private, extensible.">
 <meta property="og:image" content="https://getbeamstream.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,6 +247,35 @@ h2 .dim { color: #6f6f78; }
 /* Extensions */
 .ext { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; margin-top: 56px; }
 .ext > * { min-width: 0; }
+/* AI */
+.ai-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; margin-top: 56px; }
+.ai-grid > * { min-width: 0; }
+.chat { text-align: left; border-radius: 16px; background: rgba(30,30,33,.95); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 40px 100px -20px rgba(0,0,0,.8), 0 0 80px -30px rgba(140,100,245,.5); overflow: hidden; }
+.chat .field { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 17px; color: var(--text); }
+.chat .field .back { width: 26px; height: 26px; border-radius: 7px; background: #2c2c31; display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.chat .field .hint { color: #6b6b74; }
+.chat .body { height: 300px; padding: 16px 20px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+.chat .q { background: #2c2c31; border-radius: 10px; padding: 10px 14px; font-size: 14.5px; }
+.chat .q small { display: block; color: var(--faint); font-size: 12px; margin-bottom: 2px; }
+.chat .a { font-size: 14.5px; line-height: 1.65; color: #ececee; white-space: pre-wrap; }
+.chat .a .caret { display: inline-block; width: 7px; height: 15px; background: #a78bfa; vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+.chat .thinking { color: var(--faint); font-size: 13.5px; }
+.chat .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px 0 18px; border-top: 1px solid var(--line); background: rgba(0,0,0,.12); font-size: 13px; color: var(--faint); }
+.chat .bar .dot { width: 16px; height: 16px; border-radius: 5px; background: linear-gradient(135deg, #ff7a6b, #f2475a); }
+.chat .bar .keys { margin-left: auto; display: flex; gap: 12px; color: var(--muted); }
+.chat .bar .keys b { color: var(--text); font-weight: 500; }
+.chat .bar .k { font-size: 11.5px; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,.08); margin-left: 5px; }
+.providers { display: grid; gap: 10px; margin-top: 30px; }
+.provider { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.provider .pi { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; font-size: 15px; flex: none; color: #fff; }
+.provider b { display: block; font-size: 15.5px; }
+.provider span { color: var(--muted); font-size: 14px; }
+.provider .tag { margin-left: auto; font-size: 12px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.tag.local { color: #4ade80; background: rgba(74,222,128,.1); }
+.tag.key { color: #c4b5fd; background: rgba(167,139,250,.12); }
+.ai-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.ai-points .chip b { color: #c4b5fd; }
+.chat .a code { display: block; font-family: var(--mono); font-size: 13px; background: #26262a; border-radius: 8px; padding: 8px 12px; margin: 2px 0; }
 .mini { display: grid; gap: 8px; }
 .mini div { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; background: rgba(0,0,0,.25); border: 1px solid var(--line); font-size: 14px; }
 .mini .ic { width: 22px; height: 22px; font-size: 11px; border-radius: 6px; }
@@ -322,7 +351,7 @@ footer a:hover { color: var(--text); }
   .bento { grid-template-columns: repeat(2, 1fr); }
   .c2, .c3, .c4 { grid-column: span 2; }
   .c2.half { grid-column: span 1; }
-  .ext { grid-template-columns: 1fr; gap: 40px; }
+  .ext, .ai-grid { grid-template-columns: 1fr; gap: 40px; }
   .values { grid-template-columns: repeat(2, 1fr); }
   .gallery { grid-template-columns: 1fr 1fr; }
   nav .links { display: none; }
@@ -334,6 +363,8 @@ footer a:hover { color: var(--text); }
   .bento, .values, .install, .gallery { grid-template-columns: 1fr; }
   .c2, .c2.half, .c3, .c4, .c6 { grid-column: span 1; }
   .ext-list { grid-template-columns: 1fr 1fr; }
+  .provider { flex-wrap: wrap; }
+  .provider .tag { margin-left: 48px; }
   .row .s, .search .tag, .bar .alt { display: none; }
   .results { height: 340px; }
   .brew { font-size: 12px; max-width: 100%; }
@@ -359,6 +390,7 @@ footer a:hover { color: var(--text); }
     <a class="brand" href="#"><img src="favicon.svg" alt="">Beamstream</a>
     <div class="links">
       <a href="#features">Features</a>
+      <a href="#ai">AI</a>
       <a href="#extensions">Extensions</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
@@ -375,9 +407,9 @@ footer a:hover { color: var(--text); }
 
 <header class="hero">
   <div class="wrap">
-    <a class="pill" href="https://github.com/getbeamstream/beamstream/releases/latest"><b id="version">v0.1.2</b> Free and open source, for macOS</a>
+    <a class="pill" href="https://github.com/getbeamstream/beamstream/releases/latest"><b id="version">v0.1.0</b> Free and open source, now with AI</a>
     <h1>Your whole Mac,<br><span class="glow">one keystroke away.</span></h1>
-    <p class="lead">Beamstream is a native launcher for macOS. Open apps and files, find anything you copied, paste snippets, arrange windows, calculate and convert, all without leaving the keyboard.</p>
+    <p class="lead">Beamstream is a native launcher for macOS. Open apps and files, find anything you copied, paste snippets, arrange windows, calculate, convert and ask AI, all without leaving the keyboard.</p>
     <div class="cta">
       <div class="brew"><span class="prompt">$</span><span class="txt">brew install --cask getbeamstream/tap/beamstream</span>
         <button class="copy" data-copy="brew install --cask getbeamstream/tap/beamstream" aria-label="Copy the Homebrew command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -515,6 +547,33 @@ footer a:hover { color: var(--text); }
     </div>
   </section>
 
+  <section id="ai">
+    <div class="wrap">
+      <div class="ai-grid">
+        <div class="reveal">
+          <div class="eyebrow">AI, your way</div>
+          <h2>Ask anything. <span class="dim">On your Mac, or in the cloud.</span></h2>
+          <p class="sub">Type a question and press Tab. The answer is written as it comes, follow-ups keep the context, and ⌘↩ pastes it where you were. Select text in any app to fix, translate, summarize or rewrite it in place.</p>
+          <div class="providers">
+            <div class="provider"><div class="pi" style="background:#27272a">O</div><div><b>Ollama</b><span>Any open model, run on your Mac</span></div><span class="tag local">Nothing leaves your Mac</span></div>
+            <div class="provider"><div class="pi" style="background:#d97757">C</div><div><b>Claude</b><span>Anthropic's models, with your API key</span></div><span class="tag key">Your key, in the Keychain</span></div>
+            <div class="provider"><div class="pi" style="background:#10a37f">O</div><div><b>OpenAI</b><span>GPT models, with your API key</span></div><span class="tag key">Your key, in the Keychain</span></div>
+          </div>
+          <div class="ai-points">
+            <span class="chip"><b>Tab</b> ask</span><span class="chip"><b>↩</b> follow up</span><span class="chip"><b>⌘↩</b> paste or replace</span><span class="chip"><b>⌘C</b> copy</span><span class="chip"><b>corriger</b> · <b>traduire</b> · <b>résumer</b></span>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="chat" aria-label="Illustration of Beamstream's AI view">
+            <div class="field"><span class="back">←</span><span class="hint" id="chat-hint">Ask a follow-up...</span></div>
+            <div class="body" id="chat-body"></div>
+            <div class="bar"><span class="dot"></span><span id="chat-model">AI · gemma3:4b</span><span class="keys" id="chat-keys"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="extensions">
     <div class="wrap">
       <div class="ext">
@@ -579,7 +638,7 @@ id=$(<span class="k1">uuidgen</span> | <span class="k1">tr</span> <span class="k
       <div class="gallery">
         <figure class="reveal"><div class="shot"><img src="images/conversion.png" alt="Converting 50 euros to US dollars" loading="lazy" width="1500" height="950"></div><figcaption>Currencies at the ECB's daily rates</figcaption></figure>
         <figure class="reveal"><div class="shot"><img src="images/emoji.png" alt="Searching emoji for fire" loading="lazy" width="1500" height="950"></div><figcaption>Emoji and symbols, pasted in place</figcaption></figure>
-        <figure class="reveal"><div class="shot"><img src="images/welcome.png" alt="The first page of the welcome tour" loading="lazy" width="1500" height="950"></div><figcaption>A short tour on first launch</figcaption></figure>
+        <figure class="reveal"><div class="shot"><img src="images/ai.png" alt="An AI answer with code in Beamstream" loading="lazy" width="1500" height="950"></div><figcaption>AI answers, with code and lists</figcaption></figure>
       </div>
     </div>
   </section>
@@ -588,7 +647,7 @@ id=$(<span class="k1">uuidgen</span> | <span class="k1">tr</span> <span class="k
     <div class="wrap">
       <div class="values">
         <div class="value reveal"><div class="big">Native</div><h4>Rust, not a web page</h4><p>No Electron, no browser engine. A 7 MB download for Apple Silicon and Intel.</p></div>
-        <div class="value reveal"><div class="big">Private</div><h4>No account, no tracking</h4><p>Your history and snippets stay on your Mac. The only request it makes fetches exchange rates.</p></div>
+        <div class="value reveal"><div class="big">Private</div><h4>No account, no tracking</h4><p>Your history and snippets stay on your Mac, and so does AI with Ollama. Nothing else is sent anywhere.</p></div>
         <div class="value reveal"><div class="big">Free</div><h4>Open source, MIT</h4><p>No subscription, no pro tier. Read the code, change it, ship it.</p></div>
         <div class="value reveal"><div class="big">FR · EN</div><h4>Bilingual search</h4><p><code>moitié gauche</code>, <code>verrouiller</code>, <code>3 jours en heures</code> work as well as English.</p></div>
       </div>
@@ -625,6 +684,8 @@ id=$(<span class="k1">uuidgen</span> | <span class="k1">tr</span> <span class="k
         <details><summary>Can it replace Spotlight?</summary><p>Yes. It opens with ⌥ Space out of the box, and the welcome tour shows how to give it ⌘ Space by turning off Spotlight's shortcut in System Settings.</p></details>
         <details><summary>Which permissions does it need, and why?</summary><p><b>Accessibility</b>, to paste into the app in front, read the selected text for Change Case and move windows. <b>Automation</b>, only if you use Empty Trash, Eject or Toggle Dark Mode. Everything else works without them.</p></details>
         <details><summary>Where is my data kept?</summary><p>In <code>~/Library/Application Support/Beamstream</code>, as plain JSON files you can read and edit: clipboard history, snippets, preferences and extensions. Nothing is sent anywhere.</p></details>
+        <details><summary>Which AI models can I use?</summary><p>Any model installed in <a href="https://ollama.com" style="color:var(--accent)">Ollama</a>, which runs them on your Mac for free (<code>ollama pull gemma3</code>), and Claude or OpenAI models with your own API key, pasted in Beamstream Settings and kept in the macOS Keychain. Without any of them, AI simply stays out of the way.</p></details>
+        <details><summary>Does my Claude Pro or ChatGPT Plus subscription work?</summary><p>Not directly: those subscriptions don't include access for other apps. Claude and OpenAI need an API key, from console.anthropic.com or platform.openai.com, billed by use. Ollama costs nothing.</p></details>
         <details><summary>How does it compare to Raycast or Alfred?</summary><p>They are great, and bigger. Beamstream is smaller, free in full and open source, with extensions you write in any language instead of a specific framework.</p></details>
         <details><summary>How can I help?</summary><p>Try it and open issues, write an extension, or pick a <code>good first issue</code>. See <a href="https://github.com/getbeamstream/beamstream/blob/main/CONTRIBUTING.md" style="color:var(--accent)">CONTRIBUTING.md</a>.</p></details>
       </div>
@@ -837,6 +898,7 @@ function build(query) {
     add("Snippets", SNIPPETS.filter(s => matches(q, s[0])).map(s => ({ icon: "¶", color: "#e8a23a", title: s[0], sub: s[1](), acc: "Snippet", act: "Paste Snippet", alt: "Copy", copy: s[1]() })));
     add("Files", FILES.filter(x => matches(q, x[0] + " " + x[1])).slice(0, 3).map(x => ({ icon: x[2], color: x[3], small: true, title: x[0], sub: x[1], acc: "File", act: "Open", alt: "Show in Finder", msg: `Would open ${x[0]}` })));
   }
+  if (!q.startsWith(":") && kw !== "time" && kw !== "uuid" && calc(q) === null && !convert(q)) add("AI", [{ icon: "✦", color: "#8c64f5", title: "Ask gemma3:4b", sub: q, acc: "Tab", act: "Ask AI", msg: "In Beamstream, your model answers right here" }]);
   if (!ENGINES[fold(kw)] && !q.startsWith(":") && kw !== "time" && kw !== "uuid") add("Web", [{ icon: "↗", color: "#0ea5e9", title: `Search Google for “${q}”`, sub: "google.com", acc: "g", act: "Open in Browser", msg: `Would search Google for “${q}”` }]);
   return out;
 }
@@ -886,13 +948,14 @@ input.addEventListener("keydown", e => {
   else if (e.key === "ArrowUp") { e.preventDefault(); if (flat.length) select((sel - 1 + flat.length) % flat.length); }
   else if (e.key === "Enter") { e.preventDefault(); run(flat[sel], e.metaKey); }
   else if (e.key === "Escape") { input.value = ""; sel = 0; render(); }
+  else if (e.key === "Tab" && input.value.trim()) { e.preventDefault(); say("In Beamstream, Tab asks your AI model"); }
 });
 list.addEventListener("mousemove", e => { const r = e.target.closest(".row"); if (r && +r.dataset.i !== sel) select(+r.dataset.i, false); });
 list.addEventListener("click", e => { const r = e.target.closest(".row"); if (r) { run(flat[+r.dataset.i]); input.focus({ preventScroll: true }); } });
 
 // ---------- Autoplay until the visitor takes over ----------
-const SCRIPT = ["saf", "50 € to usd", "12 * 7 + 3", ":fire", "left half", "time", "200 + 15%", "uuid 3", "gh beamstream"];
-const TRY = ["10 km to mi", ":rocket", "time tokyo", "uuid", "sqrt(2)/2", "quit slack", "moitié gauche", "thanks"];
+const SCRIPT = ["saf", "50 € to usd", "why is the sky blue", "12 * 7 + 3", ":fire", "left half", "time", "200 + 15%", "uuid 3", "gh beamstream"];
+const TRY = ["10 km to mi", ":rocket", "time tokyo", "uuid", "sqrt(2)/2", "quit slack", "moitié gauche", "what is rust"];
 let playing = true, timers = [];
 const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 function play(step = 0) {
@@ -919,6 +982,36 @@ new IntersectionObserver((entries, obs) => { if (entries[0].isIntersecting) { ob
 
 // The hotkey keys press themselves now and then.
 setInterval(() => { ["#k1", "#k2"].forEach((k, i) => setTimeout(() => { $(k).classList.add("down"); setTimeout(() => $(k).classList.remove("down"), 180); }, i * 90)); }, 3800);
+
+// ---------- The AI illustration: a question, then an action on selected text ----------
+const SCENES = [
+  { label: "", question: "Explain what a closure is in Rust, briefly", model: "AI · gemma3:4b",
+    answer: "A closure is an anonymous function that can capture variables from where it is defined.\n\nlet add = |x| x + offset;\n\nHere add uses offset without taking it as a parameter.",
+    keys: ["Ask Follow-up ↩", "Paste to Notes ⌘↩", "Copy ⌘C"] },
+  { label: "Fix Spelling and Grammar", question: "hier je suis aller au marcher et jai acheter des pomme.", model: "AI · claude-sonnet-5-5",
+    answer: "Hier, je suis allé au marché et j’ai acheté des pommes.",
+    keys: ["Replace in TextEdit ⌘↩", "Copy ⌘C"] },
+];
+const chatBody = $("#chat-body");
+let sceneTimers = [];
+function scene(n) {
+  sceneTimers.forEach(clearTimeout); sceneTimers = [];
+  const s = SCENES[n % SCENES.length];
+  const keys = list => list.map(k => { const [label, key] = [k.slice(0, k.lastIndexOf(" ")), k.slice(k.lastIndexOf(" ") + 1)]; return `<span><b>${esc(label)}</b><span class="k">${esc(key)}</span></span>`; }).join("");
+  $("#chat-model").textContent = s.model;
+  $("#chat-keys").innerHTML = `<span><b>Stop</b><span class="k">esc</span></span>`;
+  chatBody.innerHTML = `<div class="q">${s.label ? `<small>${esc(s.label)}</small>` : ""}${esc(s.question)}</div><div class="thinking">Thinking…</div>`;
+  let t = 700;
+  sceneTimers.push(setTimeout(() => { chatBody.innerHTML = `<div class="q">${s.label ? `<small>${esc(s.label)}</small>` : ""}${esc(s.question)}</div><div class="a" id="chat-a"></div>`; }, t));
+  const words = s.answer.split(/(\s+)/);
+  let shown = "";
+  words.forEach(w => { t += w.trim() ? 45 + Math.random() * 60 : 0; sceneTimers.push(setTimeout(() => { shown += w; const a = $("#chat-a"); if (a) a.innerHTML = esc(shown) + '<span class="caret"></span>'; }, t)); });
+  // Once written, a line of code is shown as code.
+  const finished = esc(s.answer).split("\n").map(l => /^(let|fn|use) /.test(l) ? `<code>${l}</code>` : l).join("\n").replace(/<\/code>\n/g, "</code>");
+  sceneTimers.push(setTimeout(() => { const a = $("#chat-a"); if (a) a.innerHTML = finished; $("#chat-keys").innerHTML = keys(s.keys); }, t + 150));
+  sceneTimers.push(setTimeout(() => scene(n + 1), t + 3800));
+}
+new IntersectionObserver((entries, obs) => { if (entries[0].isIntersecting) { obs.disconnect(); scene(0); } }, { threshold: .3 }).observe($(".chat"));
 
 // ---------- Feature cards ----------
 const LAYOUTS = [

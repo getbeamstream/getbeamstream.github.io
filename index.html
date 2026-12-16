@@ -10,13 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getbeamstream.github.io/">
 <meta property="og:title" content="Beamstream — the free, open source launcher for macOS">
-<meta property="og:description" content="Apps, files, clipboard history, snippets, windows, calculator, conversions, emoji and AI (local with Ollama, or Claude and OpenAI), one keystroke away. Native, private, extensible.">
+<meta property="og:description" content="Apps, files, clipboard history, snippets, windows, calculator, conversions, emoji and AI (local with Ollama, or Claude and OpenAI), one keystroke away. Free, private, extensible.">
 <meta property="og:image" content="https://getbeamstream.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonts served from this site, so visiting it asks nothing of a third party. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("fonts/inter.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
 :root {
   --bg: #09090b;
   --bg-2: #0f0f12;
@@ -409,7 +410,7 @@ footer a:hover { color: var(--text); }
   <div class="wrap">
     <a class="pill" href="https://github.com/getbeamstream/beamstream/releases/latest"><b id="version">v0.1.0</b> Free and open source, now with AI</a>
     <h1>Your whole Mac,<br><span class="glow">one keystroke away.</span></h1>
-    <p class="lead">Beamstream is a native launcher for macOS. Open apps and files, find anything you copied, paste snippets, arrange windows, calculate, convert and ask AI, all without leaving the keyboard.</p>
+    <p class="lead">Beamstream is a launcher for macOS, written in Rust. Open apps and files, find anything you copied, paste snippets, arrange windows, calculate, convert and ask AI, all without leaving the keyboard.</p>
     <div class="cta">
       <div class="brew"><span class="prompt">$</span><span class="txt">brew install --cask getbeamstream/tap/beamstream</span>
         <button class="copy" data-copy="brew install --cask getbeamstream/tap/beamstream" aria-label="Copy the Homebrew command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -646,8 +647,8 @@ id=$(<span class="k1">uuidgen</span> | <span class="k1">tr</span> <span class="k
   <section>
     <div class="wrap">
       <div class="values">
-        <div class="value reveal"><div class="big">Native</div><h4>Rust, not a web page</h4><p>No Electron, no browser engine. An 8 MB download for Apple Silicon and Intel.</p></div>
-        <div class="value reveal"><div class="big">Private</div><h4>No account, no tracking</h4><p>Your history and snippets stay on your Mac, and so does AI with Ollama. Nothing else is sent anywhere.</p></div>
+        <div class="value reveal"><div class="big">Rust</div><h4>Not a web page</h4><p>No Electron, no browser engine. An 8 MB download for Apple Silicon and Intel.</p></div>
+        <div class="value reveal"><div class="big">Private</div><h4>No account, no telemetry</h4><p>Your history and snippets stay on your Mac, and so does AI with Ollama. <a href="https://github.com/getbeamstream/beamstream#network" style="color:var(--accent)">Every connection it makes</a> is listed.</p></div>
         <div class="value reveal"><div class="big">Free</div><h4>Open source, MIT</h4><p>No subscription, no pro tier. Read the code, change it, ship it.</p></div>
         <div class="value reveal"><div class="big">FR · EN</div><h4>Bilingual search</h4><p><code>moitié gauche</code>, <code>verrouiller</code>, <code>3 jours en heures</code> work as well as English.</p></div>
       </div>
@@ -683,7 +684,8 @@ id=$(<span class="k1">uuidgen</span> | <span class="k1">tr</span> <span class="k
         <details><summary>Is it really free?</summary><p>Yes. Beamstream is open source under the MIT license, with no paid tier and no account. If it helps you, a star on GitHub or an extension helps it back.</p></details>
         <details><summary>Can it replace Spotlight?</summary><p>Yes. It opens with ⌥ Space out of the box, and the welcome tour shows how to give it ⌘ Space by turning off Spotlight's shortcut in System Settings.</p></details>
         <details><summary>Which permissions does it need, and why?</summary><p><b>Accessibility</b>, to paste into the app in front, read the selected text for Change Case and move windows. <b>Automation</b>, only if you use Empty Trash, Eject or Toggle Dark Mode. Everything else works without them.</p></details>
-        <details><summary>Where is my data kept?</summary><p>In <code>~/Library/Application Support/Beamstream</code>, as plain JSON files you can read and edit: clipboard history, snippets, preferences and extensions. Nothing is sent anywhere.</p></details>
+        <details><summary>Where is my data kept?</summary><p>In <code>~/Library/Application Support/Beamstream</code>, as plain JSON files you can read and edit: clipboard history, snippets, preferences and extensions. Copies that apps mark as private, such as passwords, are never recorded.</p></details>
+        <details><summary>Does it connect to the internet?</summary><p>Only when a feature needs it, and never to report on you: no telemetry, no account, no update check. It fetches exchange rates when you type a currency conversion, talks to Ollama on your Mac, and to Claude or OpenAI only with your API key and for the questions you send them. The <a href="https://github.com/getbeamstream/beamstream#network" style="color:var(--accent)">README lists every connection</a>. This site loads nothing from other servers either, except GitHub for the star count.</p></details>
         <details><summary>Which AI models can I use?</summary><p>Any model installed in <a href="https://ollama.com" style="color:var(--accent)">Ollama</a>, which runs them on your Mac for free (<code>ollama pull gemma3</code>), and Claude or OpenAI models with your own API key, pasted in Beamstream Settings and kept in the macOS Keychain. Without any of them, AI simply stays out of the way.</p></details>
         <details><summary>Does my Claude Pro or ChatGPT Plus subscription work?</summary><p>Not directly: those subscriptions don't include access for other apps. Claude and OpenAI need an API key, from console.anthropic.com or platform.openai.com, billed by use. Ollama costs nothing.</p></details>
         <details><summary>How does it compare to Raycast or Alfred?</summary><p>They are great, and bigger. Beamstream is smaller, free in full and open source, with extensions you write in any language instead of a specific framework.</p></details>
